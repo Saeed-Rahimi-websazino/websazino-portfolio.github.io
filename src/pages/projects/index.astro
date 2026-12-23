@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, categories } from '../../data/projects.js';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="نمونه‌کارها | Websazino Creative Studio" description="مجموعه کانسپت‌های طراحی وب، لندینگ‌پیج، رابط کاربری، بومی‌سازی و طراحی بصری.">
+  <section class="page-hero wrap"><small>THE PORTFOLIO / 01</small><h1>هر ایده، یک<br /><em>مسیر تازه برای طراحی.</em></h1><p>مجموعه‌ای از پروژه‌های مفهومی و تجربه‌های اجرایی در طراحی وب، رابط کاربری و محتوای بصری.</p><div class="count"><b>08</b><span>کانسپت اولیه<br />برای شروع مسیر</span></div></section>
+  <section class="wrap portfolio">
+    <div class="filters" role="group" aria-label="فیلتر نمونه‌کارها">{categories.map((category) => <button type="button" data-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'}>{category.label}</button>)}</div>
+    <div class="project-grid" id="project-grid">{projects.map((project) => <ProjectCard project={project} base={base} />)}</div>
+    <p id="empty-state" class="empty" hidden>در این دسته هنوز نمونه‌ای قرار نگرفته است.</p>
+    <p class="portfolio-note">تمام موارد این مجموعه در حال حاضر کانسپت یا نمونه نمایشی هستند؛ پروژه‌های اجراشده برای مشتریان جداگانه مشخص خواهند شد.</p>
+  </section>
+  <script>
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const cards = [...document.querySelectorAll('.project-card')];
+    const empty = document.querySelector('#empty-state');
+    filters.forEach((button) => button.addEventListener('click', () => {
+      const key = button.dataset.filter;
+      let shown = 0;
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach((card) => {
+        const match = key === 'all' || card.dataset.category === key;
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }));
+  </script>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { featuredProjects } from '../data/projects.js';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Websazino Creative Studio | ایده‌ها، طراحی‌ها و تجربه‌های دیجیتال" description="استودیوی خلاق وب‌سازینو؛ کانسپت‌های طراحی وب، لندینگ‌پیج، رابط کاربری و تجربه‌های دیجیتال.">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><i></i> استودیوی خلاق طراحی و توسعه دیجیتال</span>
+      <h1>ایده‌ها را به<br /><em>تجربه‌های دیجیتال</em><br />تبدیل می‌کنیم.</h1>
+      <p>اینجا فضای ساختن، آزمودن و نمایش ایده‌های تازه است؛ از طراحی وب‌سایت و لندینگ‌پیج تا رابط‌های کاربری و هویت بصری.</p>
+      <div class="actions"><a class="btn primary" href={base + 'projects/'}>دیدن نمونه‌کارها ↗</a><a class="btn outline" href="https://websazino.ir/" target="_blank" rel="noreferrer">وب‌سازینو ↗</a></div>
+      <small class="hero-note">طراحی مستقل، تجربه‌محور و آماده توسعه</small>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+      <div class="hero-sheet"><div class="sheet-bar"><b>W.</b><i></i><i></i><i></i></div><div class="sheet-content"><small>DESIGN WITH PURPOSE</small><strong>Make it<br /><em>meaningful.</em></strong><span>EXPLORE THE WORK ↗</span></div></div>
+      <div class="float-sheet"><b>W<span>.</span></b><small>CREATIVE<br />DIRECTION</small></div>
+      <div class="sticker">DIGITAL<br />PLAYGROUND</div>
+      <small class="visual-index" dir="ltr">WEB / UI / VISUAL — 2026</small>
+    </div>
+  </section>
+
+  <section class="intro-band"><div class="wrap intro-inner"><small>01 — THE STUDIO</small><p>یک فضای مستقل برای <b>طراحی، ایده‌پردازی و ساخت نمونه‌های دیجیتال</b>؛ با نگاه به نیاز واقعی کسب‌وکارها و کاربران فارسی‌زبان.</p><a href={base + 'about/'}>بیشتر درباره من ↗</a></div></section>
+
+  <section class="wrap section works">
+    <div class="section-head"><div><small>SELECTED PROJECTS / 02</small><h2>از ایده تا <em>نمونه واقعی</em></h2></div><a href={base + 'projects/'}>همه نمونه‌کارها ↗</a></div>
+    <div class="project-grid">{featuredProjects.slice(0, 6).map((project) => <ProjectCard project={project} base={base} />)}</div>
+  </section>
+
+  <section class="capabilities"><div class="wrap">
+    <div class="section-head light"><div><small>WHAT WE EXPLORE / 03</small><h2>قلمروهای <em>خلاقیت</em></h2></div><p>از یک صفحه ساده تا یک تجربه تعاملی؛ هر ایده می‌تواند نقطه شروع یک پروژه تازه باشد.</p></div>
+    <div class="cap-grid">
+      <a href={base + 'projects/'}><small>01</small><b>طراحی وب‌سایت</b><span>صفحات اصلی، خدمات، محصول و صفحات اختصاصی.</span><i>↗</i></a>
+      <a href={base + 'projects/'}><small>02</small><b>لندینگ‌پیج</b><span>صفحات کمپین، معرفی محصول، فروش و جذب سرنخ.</span><i>↗</i></a>
+      <a href={base + 'projects/'}><small>03</small><b>رابط و تجربه کاربری</b><span>داشبورد، پنل، فرم هوشمند و ابزارهای تعاملی.</span><i>↗</i></a>
+      <a href={base + 'projects/'}><small>04</small><b>بومی‌سازی طراحی</b><span>بازآفرینی ایده‌های جهانی برای وب فارسی و راست‌چین.</span><i>↗</i></a>
+      <a href={base + 'projects/'}><small>05</small><b>طراحی بصری</b><span>کاور، بنر، تصویر شاخص و زبان بصری برند.</span><i>↗</i></a>
+      <a href={base + 'projects/'}><small>06</small><b>ابزارهای دیجیتال</b><span>محاسبه‌گرها، فرم‌های چندمرحله‌ای و تجربه‌های کاربردی.</span><i>↗</i></a>
+    </div>
+  </div></section>
+
+  <section class="wrap process">
+    <div><small>HOW WE WORK / 04</small><h2>هر پروژه با یک<br /><em>سؤال خوب</em> شروع می‌شود.</h2><p>مسئله را می‌شناسیم، مسیر تجربه را طراحی می‌کنیم و آن را به نمونه‌ای قابل مشاهده و آزمون تبدیل می‌کنیم.</p></div>
+    <div class="steps"><article><i>01</i><b>کشف و تعریف مسئله</b><small>هدف، مخاطب و نیاز پروژه</small></article><article><i>02</i><b>ایده‌پردازی و طراحی</b><small>ساختار، محتوا و زبان بصری</small></article><article><i>03</i><b>پیاده‌سازی و تعامل</b><small>کدنویسی و واکنش‌گرایی</small></article><article><i>04</i><b>بازبینی و بهبود</b><small>تست، اصلاح و انتشار</small></article></div>
+  </section>
+
+  <section class="closing"><div class="wrap"><small>HAVE AN IDEA? / 05</small><h2>بیایید ایده بعدی را<br /><em>با هم بسازیم.</em></h2><p>برای آشنایی با خدمات و مسیر همکاری، به وب‌سازینو سر بزنید.</p><a class="btn dark" href="https://websazino.ir/" target="_blank" rel="noreferrer">ورود به وب‌سازینو ↗</a></div></section>
+</BaseLayout>

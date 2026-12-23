@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import { projects } from '../../data/projects.js';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const related = projects.filter((item) => item.slug !== project.slug).slice(0, 3);
+---
+<BaseLayout title={project.title + ' | ' + project.englishName + ' | Websazino Creative Studio'} description={project.summary}>
+  <section class="wrap detail-hero">
+    <a class="back" href={base + 'projects/'}>→ بازگشت به نمونه‌کارها</a>
+    <div class="detail-title"><div><small>{project.number} / CONCEPT PROJECT</small><h1>{project.title}</h1><p>{project.summary}</p></div><span>{project.categoryLabel}</span></div>
+    <div class="detail-art" style={'--tone:' + project.accent + ';'}><ProjectPreview variant={project.variant} /></div>
+  </section>
+  <section class="wrap detail-body">
+    <div class="detail-copy"><small>THE BRIEF / 01</small><h2>درباره این ایده</h2><p>{project.description}</p><h3>هدف طراحی</h3><p>{project.brief}</p><h3>ویژگی‌های کلیدی</h3><ul>{project.features.map((feature) => <li>↗ {feature}</li>)}</ul><h3>یادداشت الهام و مالکیت</h3><p>{project.inspiration}</p></div>
+    <aside><small>PROJECT INFO / 02</small><div><i>نام پروژه</i><b dir="ltr">{project.englishName}</b></div><div><i>دسته‌بندی</i><b>{project.categoryLabel}</b></div><div><i>وضعیت</i><b>کانسپت نمایشی</b></div><div><i>فناوری پیشنهادی</i><b dir="ltr">Astro / HTML / CSS / JS</b></div><div class="tags">{project.tags.map((tag) => <span>{tag}</span>)}</div></aside>
+  </section>
+  <section class="wrap related"><div class="section-head"><div><small>KEEP EXPLORING / 03</small><h2>ایده‌های دیگر</h2></div><a href={base + 'projects/'}>همه پروژه‌ها ↗</a></div><div class="related-grid">{related.map((item) => <a href={base + 'projects/' + item.slug + '/'}><span>{item.categoryLabel}</span><b>{item.title}</b><i>↗</i></a>)}</div></section>
+</BaseLayout>

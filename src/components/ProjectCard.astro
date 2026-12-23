@@ -1,0 +1,14 @@
+---
+import ProjectPreview from './ProjectPreview.astro';
+const { project, base } = Astro.props;
+---
+<a class="project-card" href={base + 'projects/' + project.slug + '/'} data-category={project.category}>
+  <div class="card-art" style={'--tone:' + project.accent + ';'}>
+    <ProjectPreview variant={project.variant} compact />
+    <span class="concept">کانسپت</span>
+  </div>
+  <div class="card-meta"><span>{project.categoryLabel}</span><span dir="ltr">{project.number} / 08</span></div>
+  <h3>{project.title}<i>↗</i></h3>
+  <p>{project.summary}</p>
+  <div class="tags">{project.tags.slice(0, 2).map((tag) => <span>{tag}</span>)}</div>
+</a>

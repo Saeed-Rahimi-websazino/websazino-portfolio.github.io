@@ -1,0 +1,22 @@
+---
+const { variant = 'corporate', compact = false } = Astro.props;
+const number = ({ visual: '08', booking: '07', dashboard: '05', adapted: '06', product: '04', clinic: '03', saas: '02' })[variant] || '01';
+---
+<div class={'preview preview-' + variant + (compact ? ' compact' : '')} aria-hidden="true">
+  <div class="window">
+    <div class="toolbar"><i></i><i></i><i></i><span></span></div>
+    <div class="mini-nav"><b></b><i></i><i></i><i></i><em></em></div>
+    {variant === 'dashboard' ? (
+      <div class="dash"><aside><i></i><i></i><i></i><i></i></aside><section><b></b><div class="stats"><i></i><i></i><i></i></div><div class="chart"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lines"></div></section></div>
+    ) : variant === 'booking' ? (
+      <div class="booking"><section><i></i><b></b><b></b><small></small></section><aside><b></b><div><i></i><i></i><i></i><i></i><i></i><i></i></div><em></em></aside></div>
+    ) : variant === 'visual' ? (
+      <div class="visual"><b>W.</b><i></i><em></em></div>
+    ) : variant === 'product' ? (
+      <div class="product"><div></div><section><i></i><b></b><b></b><em></em></section></div>
+    ) : (
+      <div class="mock-hero"><section><i></i><b></b><b></b><small></small><em></em></section><aside><i></i><b></b></aside></div>
+    )}
+  </div>
+  <span class="preview-label" dir="ltr">CONCEPT / {number}</span>
+</div>
