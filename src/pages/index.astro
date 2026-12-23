@@ -25,7 +25,7 @@ const base = import.meta.env.BASE_URL;
   <section class="intro-band"><div class="wrap intro-inner"><small>01 — THE STUDIO</small><p>یک فضای مستقل برای <b>طراحی، ایده‌پردازی و ساخت نمونه‌های دیجیتال</b>؛ با نگاه به نیاز واقعی کسب‌وکارها و کاربران فارسی‌زبان.</p><a href={base + 'about/'}>بیشتر درباره من ↗</a></div></section>
 
   <section class="wrap section works">
-    <div class="section-head"><div><small>SELECTED PROJECTS / 02</small><h2>از ایده تا <em>نمونه واقعی</em></h2></div><a href={base + 'projects/'}>همه نمونه‌کارها ↗</a></div>
+    <div class="section-head"><div><small>SELECTED PROJECTS / 02</small><h2>از ایده تا <em>تجربه قابل مشاهده</em></h2></div><a href={base + 'projects/'}>همه نمونه‌کارها ↗</a></div>
     <div class="project-grid">{featuredProjects.slice(0, 6).map((project) => <ProjectCard project={project} base={base} />)}</div>
   </section>
 
