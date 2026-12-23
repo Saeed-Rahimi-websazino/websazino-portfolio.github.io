@@ -12,20 +12,5 @@ const base = import.meta.env.BASE_URL;
     <p id="empty-state" class="empty" hidden>در این دسته هنوز نمونه‌ای قرار نگرفته است.</p>
     <p class="portfolio-note">تمام موارد این مجموعه در حال حاضر کانسپت یا نمونه نمایشی هستند؛ پروژه‌های اجراشده برای مشتریان جداگانه مشخص خواهند شد.</p>
   </section>
-  <script>
-    const filters = [...document.querySelectorAll('[data-filter]')];
-    const cards = [...document.querySelectorAll('.project-card')];
-    const empty = document.querySelector('#empty-state');
-    filters.forEach((button) => button.addEventListener('click', () => {
-      const key = button.dataset.filter;
-      let shown = 0;
-      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      cards.forEach((card) => {
-        const match = key === 'all' || card.dataset.category === key;
-        card.hidden = !match;
-        if (match) shown += 1;
-      });
-      if (empty) empty.hidden = shown > 0;
-    }));
-  </script>
+  <script src={base + 'js/projects-filter.v1.js'} defer></script>
 </BaseLayout>
